@@ -1,14 +1,19 @@
 
 import boto3
 
+from settings import AWS_PROFILE, AWS_REGION
+
+
 session = boto3.Session(
-    profile_name="cloudoptima",
-    region_name="ap-southeast-2"
+    profile_name=AWS_PROFILE,
+    region_name=AWS_REGION
 )
+
 
 def get_client(service_name):
 
     if service_name == "ce":
+
         return session.client(
             service_name,
             region_name="us-east-1"
