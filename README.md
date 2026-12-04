@@ -15,6 +15,13 @@ CloudOptima is a cloud cost monitoring and optimization platform designed to hel
 - API caching to reduce unnecessary AWS requests
 - EC2 CPU utilization monitoring
 - REST APIs with Swagger documentation
+- Rule-based cost optimization recommendation engine
+- Unattached and oversized EBS storage detection
+- Stopped EC2 instance detection
+- EC2 CPU utilization analysis
+- Instance rightsizing recommendations
+- Priority-based recommendation classification
+- Automated recommendation engine testing
 
 ## Technology Stack
 
