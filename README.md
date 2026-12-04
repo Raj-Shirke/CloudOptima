@@ -33,6 +33,16 @@ CloudOptima is a cloud cost monitoring and optimization platform designed to hel
 - Uvicorn
 - Cachetools
 
+### Backend Security and Reliability
+
+- API key authentication for protected endpoints
+- Secure environment variable management
+- Centralized AWS exception handling
+- Application logging with automatic log rotation
+- CORS middleware configuration
+- Application health monitoring endpoint
+- Read-only AWS resource analysis
+
 ### AWS Services
 
 - Amazon EC2
@@ -52,6 +62,26 @@ CloudOptima is a cloud cost monitoring and optimization platform designed to hel
 - AWS Lambda
 - Amazon EventBridge
 - Amazon SNS
+
+### Frontend Features
+
+- Responsive React dashboard
+- Tailwind CSS styling
+- Reusable UI components
+- React Router navigation
+- FastAPI backend integration
+- AWS resource inventory interface
+- Service-wise cost analysis
+- Priority-based optimization recommendations
+- Local API authentication interface
+
+### Frontend Technologies
+
+- React.js
+- Vite
+- Tailwind CSS
+- Lucide React
+- React Router
 
 ## Planned Features
 
