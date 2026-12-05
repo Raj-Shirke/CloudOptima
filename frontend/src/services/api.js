@@ -26,9 +26,27 @@ export async function fetchAPI(endpoint, method = "GET") {
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
-    throw new Error(
-      data?.message || data?.detail || `Request failed: ${response.status}`,
-    );
+    let message = `Request failed: ${response.status}`;
+
+    const detail = data?.message || data?.detail;
+
+    if (typeof detail === "string") {
+      message = detail;
+    } else if (Array.isArray(detail)) {
+      message = detail
+        .map((item) => {
+          const location = item.loc?.join(".") || "";
+
+          return location
+            ? `${location}: ${item.msg || JSON.stringify(item)}`
+            : item.msg || JSON.stringify(item);
+        })
+        .join(" | ");
+    } else if (detail && typeof detail === "object") {
+      message = JSON.stringify(detail);
+    }
+
+    throw new Error(message);
   }
 
   return data;
@@ -71,4 +89,17 @@ export const api = {
   getSavedInventory: () => fetchAPI("/api/database/inventory"),
 
   getSavedRecommendations: () => fetchAPI("/api/database/recommendations"),
+
+  saveDailyCosts: () => fetchAPI("/api/forecast/daily-cost/save", "POST"),
+
+  getDailyCosts: () => fetchAPI("/api/forecast/daily-cost"),
+
+  getDemoForecast: (days = 30) => fetchAPI(`/api/forecast/demo?days=${days}`),
+
+  getLiveForecast: (days = 30) => fetchAPI(`/api/forecast/live?days=${days}`),
+
+  getAlerts: (mode = "live") => fetchAPI(`/api/automation/alerts?mode=${mode}`),
+
+  getAutomationHistory: (mode = "live") =>
+    fetchAPI(`/api/automation/history?mode=${mode}`),
 };

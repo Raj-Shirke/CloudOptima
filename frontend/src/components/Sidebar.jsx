@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { Zap } from "lucide-react";
 
 import {
   Cloud,
@@ -48,6 +49,11 @@ const menuItems = [
     name: "Forecasting",
     path: "/forecasting",
     icon: TrendingUp,
+  },
+  {
+    name: "Automation",
+    path: "/automation",
+    icon: Zap,
   },
   {
     name: "Settings",

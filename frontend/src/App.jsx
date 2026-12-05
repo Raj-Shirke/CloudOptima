@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import Automation from "./pages/Automation";
+
 import Layout from "./components/Layout";
 
 import Dashboard from "./pages/Dashboard";
@@ -17,6 +19,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Dashboard />} />
+
+          <Route path="automation" element={<Automation />} />
 
           <Route path="resources" element={<Resources />} />
 

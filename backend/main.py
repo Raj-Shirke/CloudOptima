@@ -1,6 +1,23 @@
 
 import time
 
+from typing import Literal
+
+from automation_service import (
+    get_alert_history,
+    get_automation_history
+)
+
+
+from fastapi import HTTPException, Query
+from daily_cost import (
+    save_daily_cost_history,
+    get_saved_daily_cost
+)
+
+from forecasting_service import generate_forecast
+
+
 
 from fastapi import Query
 
@@ -332,3 +349,99 @@ def stored_recommendations(
 ):
 
     return get_saved_recommendations(limit)
+
+
+@app.post(
+    "/api/forecast/daily-cost/save",
+    dependencies=[Depends(verify_api_key)]
+)
+def store_daily_costs():
+
+    return save_daily_cost_history()
+
+
+@app.get(
+    "/api/forecast/daily-cost",
+    dependencies=[Depends(verify_api_key)]
+)
+def stored_daily_costs():
+
+    return get_saved_daily_cost(90)
+
+
+
+@app.get("/api/forecast/demo")
+def demo_forecast(
+    days: int = Query(default=30)
+):
+
+    if days not in [7, 15, 30]:
+        raise HTTPException(
+            status_code=422,
+            detail="Forecast days must be 7, 15 or 30."
+        )
+
+    try:
+
+        return generate_forecast(
+            mode="demo",
+            days=days
+        )
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=422,
+            detail=str(error)
+        )
+
+
+@app.get(
+    "/api/forecast/live",
+    dependencies=[Depends(verify_api_key)]
+)
+def live_forecast(
+    days: int = Query(default=30)
+):
+
+    if days not in [7, 15, 30]:
+        raise HTTPException(
+            status_code=422,
+            detail="Forecast days must be 7, 15 or 30."
+        )
+
+    try:
+
+        return generate_forecast(
+            mode="live",
+            days=days
+        )
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=422,
+            detail=str(error)
+        )
+
+@app.get(
+    "/api/automation/alerts",
+    dependencies=[Depends(verify_api_key)]
+)
+def automation_alerts(
+    mode: Literal["demo", "live"] = "live",
+    limit: int = Query(default=20, ge=1, le=100)
+):
+
+    return get_alert_history(mode, limit)
+
+@app.get(
+    "/api/automation/history",
+    dependencies=[Depends(verify_api_key)]
+)
+def automation_history(
+    mode: Literal["demo", "live"] = "live",
+    limit: int = Query(default=20, ge=1, le=100)
+):
+
+    return get_automation_history(mode, limit)
