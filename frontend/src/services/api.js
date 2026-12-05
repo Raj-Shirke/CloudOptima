@@ -14,9 +14,9 @@ export function clearApiKey() {
   apiKey = "";
 }
 
-export async function fetchAPI(endpoint) {
+export async function fetchAPI(endpoint, method = "GET") {
   const response = await fetch(`${API_URL}${endpoint}`, {
-    method: "GET",
+    method,
     headers: {
       Accept: "application/json",
       ...(apiKey ? { "X-API-Key": apiKey } : {}),
@@ -52,4 +52,23 @@ export const api = {
   getMetrics: () => fetchAPI("/api/metrics/ec2"),
 
   getRecommendations: () => fetchAPI("/api/recommendations"),
+
+  getDatabaseStatus: () => fetchAPI("/api/database/status"),
+
+  saveCostHistory: () => fetchAPI("/api/database/cost/save", "POST"),
+
+  saveServiceSnapshot: () => fetchAPI("/api/database/services/save", "POST"),
+
+  saveInventorySnapshot: () => fetchAPI("/api/database/inventory/save", "POST"),
+
+  saveRecommendationSnapshot: () =>
+    fetchAPI("/api/database/recommendations/save", "POST"),
+
+  getSavedCosts: () => fetchAPI("/api/database/cost/history"),
+
+  getSavedServices: () => fetchAPI("/api/database/services"),
+
+  getSavedInventory: () => fetchAPI("/api/database/inventory"),
+
+  getSavedRecommendations: () => fetchAPI("/api/database/recommendations"),
 };

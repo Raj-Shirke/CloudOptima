@@ -104,6 +104,20 @@ CloudOptima is a cloud cost monitoring and optimization platform designed to hel
 - Independent API error handling
 - Responsive chart components using Recharts
 
+### AWS DynamoDB Integration
+
+- Persistent cloud database using Amazon DynamoDB
+- Single-table NoSQL database architecture
+- Partition key and sort key implementation
+- Historical AWS cost storage
+- Service expenditure snapshots
+- Resource inventory snapshots
+- Optimization recommendation storage
+- Secure GET and POST REST API endpoints
+- React database management interface
+- Efficient partition-based database queries
+- Persistent storage for future ML forecasting
+
 ## Project Status
 
 Under active development.

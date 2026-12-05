@@ -22,6 +22,8 @@ AWS_REGION = os.getenv("AWS_REGION", "ap-southeast-2")
 
 API_KEY = os.getenv("API_KEY")
 
+DYNAMODB_TABLE = os.getenv("DYNAMODB_TABLE", "CloudOptima")
+
 FRONTEND_URL = os.getenv(
     "FRONTEND_URL",
     "http://localhost:5173"

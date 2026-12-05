@@ -9,6 +9,7 @@ import {
   TrendingUp,
   Settings,
   BarChart3,
+  Database,
   X,
 } from "lucide-react";
 
@@ -37,6 +38,11 @@ const menuItems = [
     name: "Recommendations",
     path: "/recommendations",
     icon: Lightbulb,
+  },
+  {
+    name: "Database",
+    path: "/database",
+    icon: Database,
   },
   {
     name: "Forecasting",

@@ -1,6 +1,23 @@
 
 import time
 
+
+from fastapi import Query
+
+from dynamodb_config import check_dynamodb_connection
+
+from snapshot_service import (
+    save_cost_history,
+    save_service_snapshot,
+    save_inventory_snapshot,
+    save_recommendation_snapshot,
+    get_saved_cost_history,
+    get_saved_inventory,
+    get_saved_recommendations,
+    get_saved_service_costs
+)
+
+
 from fastapi import FastAPI, Depends, Request
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -58,13 +75,15 @@ app = FastAPI(
 
 # CORS CONFIGURATION
 
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[FRONTEND_URL],
     allow_credentials=False,
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["X-API-Key", "Content-Type"]
 )
+
 
 
 # ERROR HANDLERS
@@ -224,3 +243,92 @@ def instance_metrics(instance_id: str):
 def recommendations():
 
     return get_recommendations()
+
+
+@app.get(
+    "/api/database/status",
+    dependencies=[Depends(verify_api_key)]
+)
+def database_status():
+
+    return check_dynamodb_connection()
+
+
+@app.post(
+    "/api/database/cost/save",
+    dependencies=[Depends(verify_api_key)]
+)
+def store_cost_history():
+
+    return save_cost_history()
+
+
+@app.post(
+    "/api/database/services/save",
+    dependencies=[Depends(verify_api_key)]
+)
+def store_service_costs():
+
+    return save_service_snapshot()
+
+
+@app.post(
+    "/api/database/inventory/save",
+    dependencies=[Depends(verify_api_key)]
+)
+def store_inventory():
+
+    return save_inventory_snapshot()
+
+
+@app.post(
+    "/api/database/recommendations/save",
+    dependencies=[Depends(verify_api_key)]
+)
+def store_recommendations():
+
+    return save_recommendation_snapshot()
+
+
+@app.get(
+    "/api/database/cost/history",
+    dependencies=[Depends(verify_api_key)]
+)
+def stored_cost_history(
+    limit: int = Query(default=12, ge=1, le=100)
+):
+
+    return get_saved_cost_history(limit)
+
+
+@app.get(
+    "/api/database/services",
+    dependencies=[Depends(verify_api_key)]
+)
+def stored_service_costs(
+    limit: int = Query(default=20, ge=1, le=100)
+):
+
+    return get_saved_service_costs(limit)
+
+
+@app.get(
+    "/api/database/inventory",
+    dependencies=[Depends(verify_api_key)]
+)
+def stored_inventory(
+    limit: int = Query(default=20, ge=1, le=100)
+):
+
+    return get_saved_inventory(limit)
+
+
+@app.get(
+    "/api/database/recommendations",
+    dependencies=[Depends(verify_api_key)]
+)
+def stored_recommendations(
+    limit: int = Query(default=20, ge=1, le=100)
+):
+
+    return get_saved_recommendations(limit)
