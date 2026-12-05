@@ -92,6 +92,18 @@ CloudOptima is a cloud cost monitoring and optimization platform designed to hel
 - AWS cloud deployment
 - Secure authentication and authorization
 
+### Cloud Analytics and Visualization
+
+- Historical AWS cost visualization using area charts
+- Service-wise cost distribution using donut charts
+- EC2 CPU utilization monitoring using grouped bar charts
+- Priority-based recommendation visualization
+- Interactive historical cost filters
+- Live AWS data integration
+- Clearly labelled synthetic Demo Mode
+- Independent API error handling
+- Responsive chart components using Recharts
+
 ## Project Status
 
 Under active development.

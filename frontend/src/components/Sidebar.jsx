@@ -8,13 +8,31 @@ import {
   Lightbulb,
   TrendingUp,
   Settings,
+  BarChart3,
   X,
 } from "lucide-react";
 
 const menuItems = [
-  { name: "Overview", path: "/", icon: LayoutDashboard },
-  { name: "Resources", path: "/resources", icon: Server },
-  { name: "Cost Analysis", path: "/costs", icon: Wallet },
+  {
+    name: "Overview",
+    path: "/",
+    icon: LayoutDashboard,
+  },
+  {
+    name: "Resources",
+    path: "/resources",
+    icon: Server,
+  },
+  {
+    name: "Cost Analysis",
+    path: "/costs",
+    icon: Wallet,
+  },
+  {
+    name: "Analytics",
+    path: "/analytics",
+    icon: BarChart3,
+  },
   {
     name: "Recommendations",
     path: "/recommendations",
@@ -25,7 +43,11 @@ const menuItems = [
     path: "/forecasting",
     icon: TrendingUp,
   },
-  { name: "Settings", path: "/settings", icon: Settings },
+  {
+    name: "Settings",
+    path: "/settings",
+    icon: Settings,
+  },
 ];
 
 export default function Sidebar({ open, onClose }) {

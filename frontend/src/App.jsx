@@ -5,6 +5,7 @@ import Layout from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 import Resources from "./pages/Resources";
 import Costs from "./pages/Costs";
+import Analytics from "./pages/Analytics";
 import Recommendations from "./pages/Recommendations";
 import Forecasting from "./pages/Forecasting";
 import Settings from "./pages/Settings";
@@ -19,6 +20,8 @@ export default function App() {
           <Route path="resources" element={<Resources />} />
 
           <Route path="costs" element={<Costs />} />
+
+          <Route path="analytics" element={<Analytics />} />
 
           <Route path="recommendations" element={<Recommendations />} />
 
