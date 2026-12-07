@@ -118,6 +118,93 @@ CloudOptima is a cloud cost monitoring and optimization platform designed to hel
 - Efficient partition-based database queries
 - Persistent storage for future ML forecasting
 
+## AWS Production Deployment
+
+CloudOptima is deployed on Amazon EC2 using Ubuntu Server 24.04 LTS, Nginx and Systemd.
+
+### Deployment Architecture
+
+- Amazon EC2 — Application hosting
+- Nginx — React frontend hosting and reverse proxy
+- Systemd — Backend process management and automatic startup
+- AWS IAM — Temporary role-based AWS authentication
+- SSH — Encrypted private application access
+- GitHub — Source code version control and deployment
+
+### Security Implementation
+
+- API key-based backend authentication
+- IAM role-based AWS service access
+- Restricted SSH security group
+- Localhost-only backend and web server bindings
+- Secure environment variable management
+- Nginx security headers
+- Protected API documentation and hidden files
+- Application logging and error handling
+
+### Intelligent Cost Optimization
+
+- AWS resource inventory and monitoring
+- Monthly and service-wise cost analysis
+- Historical spending visualization
+- Rule-based resource optimization recommendations
+- Machine learning-based cost forecasting
+- DynamoDB historical data storage
+- Serverless cost monitoring using AWS Lambda
+- EventBridge Scheduler integration
+- Amazon SNS email notifications
+
+### Machine Learning
+
+CloudOptima compares Linear Regression with a recent-mean baseline using chronological validation and MAE-based model selection.
+
+The forecasting module supports 7-day, 15-day and 30-day cost predictions using historical AWS billing data or synthetic demonstration data.
+
+### Deployment Status
+
+The application is hosted on AWS EC2 and designed for private access through an encrypted SSH tunnel.
+
+Public HTTPS demonstration hosting is planned separately to protect sensitive AWS billing and resource information.
+
+### Future Enhancements
+
+- Multi-account AWS monitoring
+- Role-based user authentication
+- Public demonstration environment
+- Advanced forecasting models
+- CI/CD using GitHub Actions
+- Infrastructure as Code using Terraform
+- Automated cost-saving recommendations with approval workflows
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User Browser] --> B[Encrypted SSH Tunnel]
+
+    subgraph EC2[Amazon EC2 - Ubuntu]
+        B --> C[Nginx]
+        C --> D[React Frontend]
+        C --> E[FastAPI Backend]
+        F[Systemd] --> E
+        E --> G[IAM Role]
+        E --> H[ML Forecasting]
+        E --> I[Recommendation Engine]
+    end
+
+    G --> J[Amazon EC2 API]
+    G --> K[Amazon S3]
+    G --> L[AWS Cost Explorer]
+    G --> M[Amazon CloudWatch]
+    G --> N[Amazon DynamoDB]
+
+    O[EventBridge Scheduler] --> P[AWS Lambda]
+    P --> L
+    P --> N
+    P --> Q[Amazon SNS]
+    Q --> R[Email Notifications]
+```
+
 ## Project Status
 
 Under active development.
